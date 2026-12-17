@@ -1,8 +1,10 @@
-# Winer · a local founder brief and optional live voice
+# Winer · one decision, one useful test
 
 Turn a decision into a shareable brief: pick a project and a mode, add context if useful, then copy or download plain text. The brief is a template, not a generated model review.
 
 ## Try it without keys
+
+Open **Try a fictional decision** on the home screen for a three-step sandbox. It uses labeled sample evidence and does not save anything. See [the launch brief](docs/launch.md) for the 60-second demo and announcement drafts.
 
 Use Node.js 22 or newer. Run `npm ci`, `npm run build`, then `npm start`. Open http://localhost:3000/dashboard. The local workspace has **no account or cloud sync**. Projects and optional background live in this browser, unencrypted. The decision draft and transcript stay in memory. Use Settings to clear local data, including any obsolete key storage from the earlier prototype.
 

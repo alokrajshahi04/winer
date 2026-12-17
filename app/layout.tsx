@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Winer — Your AI Co-founder",
-  description:
-    "A voice-first AI co-founder that knows your projects, supervises your work, and feels like a real human partner. Powered by ElevenLabs Speech Engine.",
+  title: "Winer · A founder hunch. One honest test.",
+  description: "A private founder decision journal. Define a test, choose a success signal, and record what actually happened. No account or key needed.",
   openGraph: {
-    title: "Winer — Your AI Co-founder",
-    description: "Never build alone again. Your AI co-founder that actually talks.",
+    title: "Winer · A founder hunch. One honest test.",
+    description: "A keyless decision journal with a 60-second fictional example.",
     type: "website",
   },
 };
@@ -19,14 +18,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body className="min-h-screen">{children}</body>
     </html>
   );
