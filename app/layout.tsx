@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Winer \u2014 Your AI Co-founder",
+  title: "Winer — Your AI Co-founder",
   description:
     "A voice-first AI co-founder that knows your projects, supervises your work, and feels like a real human partner. Powered by ElevenLabs Speech Engine.",
   openGraph: {
-    title: "Winer \u2014 Your AI Co-founder",
+    title: "Winer — Your AI Co-founder",
     description: "Never build alone again. Your AI co-founder that actually talks.",
     type: "website",
   },

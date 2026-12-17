@@ -59,15 +59,12 @@ const elevenlabs = new ElevenLabsClient({
   apiKey: process.env.ELEVENLABS_API_KEY,
 });
 
-elevenlabs.speechEngine.attach({
-  httpServer,
-  onConnect: (session) => {
-    console.log(`[Winer] Session connected: ${session.sessionId}`);
-  },
-  onDisconnect: (session) => {
-    console.log(`[Winer] Session disconnected: ${session.sessionId}`);
-  },
-  onTranscript: async (session, transcript) => {
+const engineId = process.env.SPEECH_ENGINE_ID;
+if (!engineId || !process.env.ELEVENLABS_API_KEY || !process.env.LLM_API_KEY) {
+  throw new Error("Configure SPEECH_ENGINE_ID, ELEVENLABS_API_KEY and LLM_API_KEY before starting voice.");
+}
+elevenlabs.speechEngine.attach(engineId, httpServer, "/ws", {
+  onTranscript: async (transcript, signal, session) => {
     const lastUserMsg = transcript.filter((m) => m.role === "user").pop();
     if (!lastUserMsg) return;
 
@@ -82,15 +79,18 @@ elevenlabs.speechEngine.attach({
       })),
     ];
 
-    const stream = await llm.chat.completions.create({
+    try {
+      const stream = await llm.chat.completions.create({
       model,
       messages,
       stream: true,
       max_tokens: 300,
       temperature: 0.8,
-    });
-
-    session.sendResponse(stream);
+      }, { signal });
+      if (!signal.aborted) await session.sendResponse(stream);
+    } catch {
+      if (!signal.aborted) console.error("Model response failed.");
+    }
   },
 });
 

@@ -36,7 +36,7 @@ const STATE_CONFIG: Record<VoiceSessionState, { color: string; label: string; an
   },
   error: {
     color: "from-red-500 to-red-700",
-    label: "Error \u2014 click to retry",
+    label: "Error — click to retry",
     animate: "",
   },
 };
@@ -67,6 +67,7 @@ export function VoiceOrb({ state, onClick, size = "lg", className }: VoiceOrbPro
 
       {/* Main orb */}
       <button
+        aria-label={isActive ? "End voice session" : state === "connecting" ? "Cancel" : "Start voice session"}
         onClick={onClick}
         className={cn(
           "relative rounded-full bg-gradient-to-br transition-all duration-500 cursor-pointer",

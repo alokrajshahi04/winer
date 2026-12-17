@@ -1,171 +1,21 @@
-# 🍷 Winer — Your AI Co-founder
+# Winer · a local founder brief and optional live voice
 
-> Never build alone again.
+Turn a decision into a shareable brief: pick a project and a mode, add context if useful, then copy or download plain text. The brief is a template, not a generated model review.
 
-Winer is a **voice-first AI co-founder** that knows your projects, supervises your work, challenges your ideas, celebrates your wins, and feels like a real human partner on the other side.
+## Try it without keys
 
-Built for [ElevenHacks #10: Speech Engine](https://hacks.elevenlabs.io/hackathons/9).
+Use Node.js 22 or newer. Run `npm ci`, `npm run build`, then `npm start`. Open http://localhost:3000/dashboard. The local workspace has **no account or cloud sync**. Projects and optional background live in this browser, unencrypted. The decision draft and transcript stay in memory. Use Settings to clear local data, including any obsolete key storage from the earlier prototype.
 
-## ✨ What Makes Winer Different
+## Optional voice setup
 
-| Feature | Winer | ChatGPT / Copilot |
-|---|---|---|
-| **Voice-first** | Natural conversation, always available | Text-based, you type |
-| **Context-aware** | Knows your projects, your background, your goals | Stateless, you re-explain |
-| **Proactive** | Notices patterns, flags risks, suggests improvements | Reactive, waits for prompts |
-| **Emotionally intelligent** | Celebrates wins, empathizes with struggles | Neutral/robotic |
-| **Cost-smart** | Routes cheap models for chat, frontier for decisions | One expensive model for everything |
-| **Open source** | BYO LLM, BYO keys, no vendor lock-in | Locked ecosystem |
+For a private local test, configure `.env` with `ELEVENLABS_API_KEY`, `SPEECH_ENGINE_ID`, `LLM_API_KEY`, and a random `WINER_VOICE_ACCESS_CODE` of at least 24 characters. Do not prefix secrets with `NEXT_PUBLIC_`. Use a code distinct from all API keys. Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_MODEL_FAST` for your chosen OpenAI-compatible endpoint. The token route fails closed without configuration. A shared code is for a private prototype only; add authenticated accounts, rate limits and provider budgets before public hosting.
 
-## 🏗️ Architecture
+Configure the Speech Engine to reach your server at a secure WebSocket URL ending in `/ws` on port 3001. If you need to create an engine, review `scripts/create-speech-engine.ts` and the [ElevenLabs guide](https://elevenlabs.io/docs/eleven-api/guides/cookbooks/speech-engine) first. Start `npm run speech-engine` alongside the web app. Start the call explicitly with your workspace code; a browser with microphone permission is required. Audio goes to ElevenLabs and the conversation transcript to your configured model. Sharing a brief is a separate action. Calls can cost money.
 
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│   You speak     │ ───▶ │  ElevenLabs     │ ───▶ │  Your Server    │
-│   (Browser)     │     │  Speech Engine   │     │  (Winer)        │
-└─────────────────┘     └─────────────────┘     └───────┬─────────┘
-       ▲              STT / TTS                     │
-       │                                      ┌─────▼─────────────┐
-       │                                      │  Smart Router     │
-       │                                      └─────┬───┬─────────┘
-       │                                            │     │
-  ┌────┴────────────┐  ┌─────────────┐  ┌───▼─────▼───────┐
-  │  Voice plays    │  │ User Context │  │ Cheap   Smart   │
-  │  back to you    │  │ (Appwrite)   │  │ LLM     LLM     │
-  └─────────────────┘  └─────────────┘  │ (8B)    (70B)   │
-                                        └─────────────────┘
-                                         Nebius Studio
-```
+## Checks
 
-**ElevenLabs Speech Engine** handles STT + TTS. **Your server** handles everything else:
-- Smart routing: cheap Llama 3.1 8B for casual chat, 70B for complex decisions
-- User context: knows your projects, skills, goals
-- Agent system: spawns specialized agents for specific tasks
+- Build without any provider keys. Add a project, reload it and select it on the dashboard. Try changing modes, downloading the brief and clearing local data.
+- Without voice configuration, POST /api/token returns 503 without requesting microphone access. A missing or wrong code on a configured server returns 401.
+- Live voice, provider billing and network deployment require separate verification. No Appwrite setup is required for local projects.
 
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+
-- [ElevenLabs API Key](https://elevenlabs.io)
-- [Nebius Studio API Key](https://studio.nebius.com) (or any OpenAI-compatible provider)
-- [Appwrite](https://appwrite.io) project (optional for MVP)
-- [ngrok](https://ngrok.com) for local Speech Engine development
-
-### Setup
-
-```bash
-# Clone
-git clone https://github.com/alokrajshahi04/winer.git
-cd winer
-
-# Install dependencies
-npm install
-
-# Configure environment
-cp .env.example .env
-# Edit .env with your API keys
-
-# Setup Appwrite collections (optional)
-npm run setup:appwrite
-
-# Create Speech Engine (one-time)
-npx tsx scripts/create-speech-engine.ts
-
-# Start ngrok (terminal 1)
-ngrok http 3001
-
-# Start Speech Engine server (terminal 2)
-npm run speech-engine
-
-# Start Next.js app (terminal 3)
-npm run dev
-
-# Or run both servers together:
-npm run dev:all
-```
-
-### Speech Engine Setup
-
-1. Get your ElevenLabs API key from the [dashboard](https://elevenlabs.io/app/settings/api-keys)
-2. Start ngrok: `ngrok http 3001`
-3. Create a Speech Engine: `NGROK_URL=wss://your-url.ngrok.io npx tsx scripts/create-speech-engine.ts`
-4. Copy the Speech Engine ID to your `.env` file
-5. Start the server: `npm run speech-engine`
-
-## 🧠 Smart Model Routing
-
-Winer automatically routes to the right model based on query complexity:
-
-| Query Type | Model | Cost |
-|---|---|---|
-| Casual chat, updates, emotions | Llama 3.1 8B (fast) | ~$0.0001/msg |
-| Strategy, architecture, business | Llama 3.1 70B (smart) | ~$0.001/msg |
-| Complex multi-step reasoning | Frontier (future) | ~$0.01/msg |
-
-## 📁 Project Structure
-
-```
-/app                    # Next.js App Router
-  /(auth)               # Login / Register
-  /(dashboard)          # Main dashboard with voice interface
-  /api                  # Token endpoint, context API
-/components
-  /ui                   # Button, inputs, etc.
-  /features             # VoiceOrb, VoiceInterface, ModeSelector
-/lib
-  /ai                   # LLM config, prompts, agent router
-  /appwrite             # Appwrite client/server config
-  /elevenlabs           # ElevenLabs config
-  /hooks                # useVoiceSession, useStore
-  /types                # TypeScript types
-/server
-  speech-engine.mts     # Standalone Speech Engine WebSocket server
-/scripts
-  setup-appwrite.ts     # Create Appwrite collections
-  create-speech-engine.ts # Create ElevenLabs Speech Engine
-  modal-demo.py         # Modal.com demo features
-```
-
-## 🎯 Co-founder Modes
-
-- 💡 **Brainstorm** — Generate and explore ideas together
-- ♟️ **Strategy** — Big picture planning and market analysis
-- 🔍 **Review** — Critical feedback and gap analysis
-- 🔧 **Debug** — Systematic troubleshooting
-- 🔥 **Motivate** — Get energized when you're stuck
-- 📚 **Research** — Explore and learn new topics
-
-## 🔑 BYO Everything
-
-Winer is designed to be fully open and customizable:
-
-- **BYO LLM**: Nebius, OpenAI, Anthropic, Groq, or any OpenAI-compatible API
-- **BYO Voice**: ElevenLabs Speech Engine with your own API key
-- **BYO Context**: Paste from ChatGPT/Gemini, connect Notion, or type manually
-- **BYO Backend**: Appwrite, Supabase, or any database
-
-## 🛣️ Roadmap
-
-- [x] Voice conversation via ElevenLabs Speech Engine
-- [x] Smart LLM routing (cheap vs. frontier)
-- [x] Co-founder personality with emotions
-- [x] Context import (paste from any AI)
-- [x] Project management
-- [ ] Notion MCP integration
-- [ ] Agent spawning for specialized tasks
-- [ ] Self-evolving tools (AI writes its own integrations)
-- [ ] Modal.com GPU features (voice cloning, image gen)
-- [ ] Persistent conversation memory
-- [ ] Proactive notifications and check-ins
-
-## 🏆 Built For
-
-[ElevenHacks #10: Speech Engine](https://hacks.elevenlabs.io/hackathons/9) — A weekly hackathon by ElevenLabs.
-
-## 📜 License
-
-MIT — use it, fork it, build on it.
-
----
-
-Built with ❤️ by [Alok Raj Shahi](https://github.com/alokrajshahi04)
+Built by [Alok Raj Shahi](https://github.com/alokrajshahi04) for ElevenHacks.

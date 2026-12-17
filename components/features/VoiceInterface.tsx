@@ -1,80 +1,36 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
+import { ConversationProvider } from "@elevenlabs/react";
 import { VoiceOrb } from "./VoiceOrb";
-import { cn } from "@/lib/utils/cn";
-import type { VoiceSessionState } from "@/lib/types";
+import { useVoiceSession } from "@/lib/hooks/useVoiceSession";
 
-interface VoiceInterfaceProps {
-  onStateChange?: (state: VoiceSessionState) => void;
-  className?: string;
+export function VoiceInterface({ brief }: { brief: string }) {
+  return <ConversationProvider><Session brief={brief} /></ConversationProvider>;
 }
 
-export function VoiceInterface({ onStateChange, className }: VoiceInterfaceProps) {
-  const [state, setState] = useState<VoiceSessionState>("idle");
-  const [transcript, setTranscript] = useState<Array<{ role: string; text: string }>>([]);
-  const [isSessionActive, setIsSessionActive] = useState(false);
-
-  const updateState = useCallback((newState: VoiceSessionState) => {
-    setState(newState);
-    onStateChange?.(newState);
-  }, [onStateChange]);
-
-  const handleOrbClick = useCallback(async () => {
-    if (isSessionActive) {
-      setIsSessionActive(false);
-      updateState("idle");
-      setTranscript([]);
-      return;
-    }
-
-    try {
-      updateState("connecting");
-      await navigator.mediaDevices.getUserMedia({ audio: true });
-
-      const response = await fetch("/api/token");
-      if (!response.ok) throw new Error("Failed to get token");
-
-      setIsSessionActive(true);
-      updateState("connected");
-
-      setTranscript([{ role: "agent", text: "Hey! I'm Winer, your AI co-founder. What are we working on today?" }]);
-    } catch (error) {
-      console.error("Voice session failed:", error);
-      updateState("error");
-    }
-  }, [isSessionActive, updateState]);
-
-  return (
-    <div className={cn("flex flex-col items-center", className)}>
-      <VoiceOrb state={state} onClick={handleOrbClick} />
-
-      {transcript.length > 0 && (
-        <div className="mt-8 w-full max-w-md space-y-3">
-          {transcript.map((entry, i) => (
-            <div
-              key={i}
-              className={cn(
-                "px-4 py-3 rounded-2xl text-sm max-w-[85%]",
-                entry.role === "agent"
-                  ? "bg-surface-overlay text-gray-200 mr-auto"
-                  : "bg-brand-600/20 text-brand-200 ml-auto"
-              )}
-            >
-              {entry.text}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {isSessionActive && (
-        <button
-          onClick={() => { setIsSessionActive(false); updateState("idle"); setTranscript([]); }}
-          className="mt-4 text-xs text-gray-500 hover:text-gray-300 transition-colors"
-        >
-          End session
-        </button>
-      )}
-    </div>
-  );
+function Session({ brief }: { brief: string }) {
+  const [access, setAccess] = useState("");
+  const [sent, setSent] = useState("");
+  const { state, start, stop, transcript, error, conversation } = useVoiceSession();
+  const connected = conversation.status === "connected";
+  const active = connected || state === "connecting";
+  return <section className="glass p-5 rounded-2xl flex flex-col items-center gap-4">
+    <h2 className="font-semibold text-white">Live voice · optional</h2>
+    <p className="text-sm text-gray-300 text-center">Starting a call sends microphone audio to ElevenLabs and conversation text to the configured model. Your brief stays local unless you share it.</p>
+    {!active && <label className="text-sm text-gray-300 w-full">Workspace voice code
+      <input value={access} type="password" autoComplete="off" onChange={e => setAccess(e.target.value)} className="mt-2 w-full rounded-xl p-3 bg-surface-raised" placeholder="Not an API key" />
+    </label>}
+    <VoiceOrb size="md" state={state} onClick={() => {
+      if (active) stop();
+      else { setSent(""); void start(access); }
+    }} />
+    {error && <p role="alert" className="text-sm text-amber-300">{error}</p>}
+    {active && <button className="text-sm text-gray-200 underline" onClick={stop}>{connected ? "End call" : "Cancel"}</button>}
+    {connected && <button disabled={!brief || sent === brief} className="text-brand-300 disabled:text-gray-500" onClick={() => {
+      conversation.sendUserMessage(brief);
+      setSent(brief);
+    }}>{sent && sent === brief ? "Brief shared this call" : "Share current brief with Winer"}</button>}
+    <div aria-live="polite" className="w-full text-sm space-y-2 break-words">{transcript.map((line,i) => <p key={i}>{line}</p>)}</div>
+  </section>;
 }

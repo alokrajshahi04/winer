@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils/cn";
 import type { CofounderMode } from "@/lib/types";
 
 const MODES: Array<{ key: CofounderMode; label: string; icon: string }> = [
-  { key: "brainstorm", label: "Brainstorm", icon: "\ud83d\udca1" },
-  { key: "strategy", label: "Strategy", icon: "\u265f\ufe0f" },
-  { key: "review", label: "Review", icon: "\ud83d\udd0d" },
-  { key: "debug", label: "Debug", icon: "\ud83d\udd27" },
-  { key: "motivate", label: "Motivate", icon: "\ud83d\udd25" },
-  { key: "research", label: "Research", icon: "\ud83d\udcda" },
+  { key: "brainstorm", label: "Brainstorm", icon: "💡" },
+  { key: "strategy", label: "Strategy", icon: "♟️" },
+  { key: "review", label: "Review", icon: "🔍" },
+  { key: "debug", label: "Debug", icon: "🔧" },
+  { key: "motivate", label: "Motivate", icon: "🔥" },
+  { key: "research", label: "Research", icon: "📚" },
 ];
 
 interface ModeSelectorProps {

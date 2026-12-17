@@ -12,7 +12,7 @@ export default function LandingPage() {
       {/* Nav */}
       <nav className="relative z-10 flex items-center justify-between px-6 py-4 max-w-6xl mx-auto">
         <div className="flex items-center gap-2">
-          <span className="text-2xl">\ud83c\udf77</span>
+          <span className="text-2xl">🍷</span>
           <span className="text-xl font-bold text-white">Winer</span>
         </div>
         <div className="flex items-center gap-4">
@@ -25,13 +25,7 @@ export default function LandingPage() {
             GitHub
           </a>
           <Link
-            href="/login"
-            className="text-sm text-gray-400 hover:text-gray-200 transition-colors"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/register"
+            href="/dashboard"
             className="px-4 py-2 text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition-colors shadow-lg shadow-brand-600/25"
           >
             Get started
@@ -44,7 +38,7 @@ export default function LandingPage() {
         <div className="text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-300 text-xs font-medium mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse" />
-            Built for ElevenHacks #10 \u2014 Speech Engine
+            Built for ElevenHacks #10 — Speech Engine
           </div>
 
           <h1 className="text-5xl sm:text-7xl font-bold text-white leading-tight tracking-tight mb-6">
@@ -56,17 +50,15 @@ export default function LandingPage() {
           </h1>
 
           <p className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Winer is your AI co-founder that actually talks. It knows your
-            projects, supervises your work, challenges your ideas, celebrates
-            your wins, and feels like a real human partner on the other side.
+            Turn a messy startup decision into a brief with a concrete next step. Save it locally, share it with a teammate, or talk it through with your own voice agent.
           </p>
 
-          <div className="flex items-center justify-center gap-4 mb-16">
+          <div className="flex items-center justify-center flex-wrap gap-4 mb-16">
             <Link
-              href="/register"
+              href="/dashboard"
               className="px-8 py-3.5 text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-2xl transition-all duration-200 shadow-xl shadow-brand-600/30 hover:shadow-brand-600/50 hover:scale-105 active:scale-95"
             >
-              Meet your co-founder \u2192
+              Draft a brief →
             </Link>
             <a
               href="https://github.com/alokrajshahi04/winer"
@@ -81,19 +73,19 @@ export default function LandingPage() {
           {/* Feature cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
             <FeatureCard
-              icon="\ud83c\udf99\ufe0f"
+              icon="🎙️"
               title="Voice-first"
-              description="Talk naturally. No typing, no prompting. Just conversation with your co-founder."
+              description="Connect an ElevenLabs Speech Engine for an optional voice session."
             />
             <FeatureCard
-              icon="\ud83e\udde0"
+              icon="🧠"
               title="Context-aware"
-              description="Knows your projects, your background, your goals. Gets smarter every conversation."
+              description="Choose exactly which local project and background to add to a brief."
             />
             <FeatureCard
-              icon="\ud83d\udcb0"
+              icon="💰"
               title="Cost-smart"
-              description="BYO LLM. Routes cheap models for chat, frontier for decisions. Open source."
+              description="Use the brief builder without a key. Provider fees apply only to configured calls."
             />
           </div>
         </div>
@@ -107,14 +99,14 @@ export default function LandingPage() {
             <HowItWorksCard step="01" title="Add your context" description="Paste from ChatGPT, Gemini, or tell Winer about yourself. No Notion required." />
             <HowItWorksCard step="02" title="Start talking" description="Click the orb and start a voice conversation. ElevenLabs Speech Engine handles the voice." />
             <HowItWorksCard step="03" title="Build together" description="Brainstorm ideas, review strategy, debug problems, or just talk through your day." />
-            <HowItWorksCard step="04" title="Watch it evolve" description="Winer learns your patterns, recommends tools, and proactively suggests improvements." />
+            <HowItWorksCard step="04" title="Take it with you" description="Download your brief as plain text or copy it into your notes." />
           </div>
         </section>
 
         {/* Footer */}
         <footer className="mt-32 text-center">
           <p className="text-sm text-gray-500">
-            Built with \u2764\ufe0f for{" "}
+            Built with ❤️ for{" "}
             <a href="https://hacks.elevenlabs.io/hackathons/9" target="_blank" rel="noopener noreferrer" className="text-brand-400 hover:text-brand-300 transition-colors">
               ElevenHacks #10
             </a>{" "}by{" "}

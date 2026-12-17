@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils/cn";
 import type { Project } from "@/lib/types";
 
 const STATUS_STYLES: Record<Project["status"], { label: string; color: string }> = {
-  idea: { label: "\ud83d\udca1 Idea", color: "text-yellow-400 bg-yellow-500/10 border-yellow-500/20" },
-  building: { label: "\ud83d\udee0\ufe0f Building", color: "text-blue-400 bg-blue-500/10 border-blue-500/20" },
-  launched: { label: "\ud83d\ude80 Launched", color: "text-green-400 bg-green-500/10 border-green-500/20" },
-  scaling: { label: "\ud83d\udcc8 Scaling", color: "text-purple-400 bg-purple-500/10 border-purple-500/20" },
+  idea: { label: "💡 Idea", color: "text-yellow-400 bg-yellow-500/10 border-yellow-500/20" },
+  building: { label: "🛠️ Building", color: "text-blue-400 bg-blue-500/10 border-blue-500/20" },
+  launched: { label: "🚀 Launched", color: "text-green-400 bg-green-500/10 border-green-500/20" },
+  scaling: { label: "📈 Scaling", color: "text-purple-400 bg-purple-500/10 border-purple-500/20" },
 };
 
 interface ProjectCardProps {
