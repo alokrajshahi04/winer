@@ -6,6 +6,7 @@ import { VoiceInterface } from "@/components/features/VoiceInterface";
 import { ModeSelector } from "@/components/features/ModeSelector";
 import { ContextImporter } from "@/components/features/ContextImporter";
 import type { CofounderMode, Project } from "@/lib/types";
+import { DecisionPlanner } from "@/components/features/DecisionPlanner";
 import { Button } from "@/components/ui/Button";
 
 const prompts: Record<CofounderMode, string> = {
@@ -69,6 +70,7 @@ export default function DashboardPage() {
           <Button variant="secondary" disabled={!brief} onClick={download}>Download brief</Button>
         </div>
         <p role="status" className="text-sm">{status}</p>
+        <DecisionPlanner question={question} project={project?.name ?? ""} />
       </section>
       <VoiceInterface brief={brief} />
     </div>

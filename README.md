@@ -19,3 +19,12 @@ Configure the Speech Engine to reach your server at a secure WebSocket URL endin
 - Live voice, provider billing and network deployment require separate verification. No Appwrite setup is required for local projects.
 
 Built by [Alok Raj Shahi](https://github.com/alokrajshahi04) for ElevenHacks.
+
+## Keep a decision journal
+
+On the workspace, choose **Turn this into an experiment**. Write the smallest test
+you can run, an observable success signal and a review date. The Journal groups
+due, upcoming and reviewed decisions. Review one to add evidence and choose keep,
+revise or stop. Plans and manually written outcomes stay in the browser; there is
+no automatic reminder, account or AI assessment. Download a plain-text copy before
+clearing browser data. Tests: `npm run test:journal`.
