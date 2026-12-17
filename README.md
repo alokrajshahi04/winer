@@ -2,6 +2,21 @@
 
 Turn a decision into a shareable brief: pick a project and a mode, add context if useful, then copy or download plain text. The brief is a template, not a generated model review.
 
+## Rehearse a real decision
+
+Choose **Rehearse a decision** from the home page. Work through three prompts:
+the decision, the smallest test and the success signal. Each can take a real
+microphone recording (up to 90 seconds), or you can type without recording.
+Listen back, download or discard a take, then write your own takeaway and
+choose a review date. The resulting experiment enters the decision journal.
+
+Recording requires HTTPS or localhost and browser microphone permission.
+Audio remains in the current tab, is not uploaded or stored after leaving the
+page, and is not transcribed or answered by a model. Save only records the
+written experiment. Download any recording you want to retain before leaving.
+The existing provider-backed live conversation is a separate, optional
+workspace flow described below.
+
 ## Try it without keys
 
 Open **Try a fictional decision** on the home screen for a three-step sandbox. It uses labeled sample evidence and does not save anything. See [the launch brief](docs/launch.md) for the 60-second demo and announcement drafts.
@@ -30,3 +45,21 @@ due, upcoming and reviewed decisions. Review one to add evidence and choose keep
 revise or stop. Plans and manually written outcomes stay in the browser; there is
 no automatic reminder, account or AI assessment. Download a plain-text copy before
 clearing browser data. Tests: `npm run test:journal`.
+
+
+## Cloudflare Pages: browser-only preview
+
+Use the repository root as the build directory, `npm run build:pages` as
+the build command, and `out` as the output directory. Choose the **Next.js
+(Static HTML Export)** framework preset, or set those values manually. The
+build stages a local-only copy without API routes or legacy account screens;
+normal `npm run build` retains the full Next.js application. There is no
+Server Actions or provider configuration to supply in Pages.
+
+Preview the exported files at `http://localhost` before publishing:
+`python3 -m http.server 8080 --bind 127.0.0.1 --directory out`.
+The result has directory indexes for direct nested URLs and a 404 page.
+No hosted deployment is performed by the build command.
+Microphone recording works on localhost or HTTPS. Audio playback and the
+decision journal work in this static build. The separate ElevenLabs token/model
+workflow does not: use the server build with private credentials if you opt in.

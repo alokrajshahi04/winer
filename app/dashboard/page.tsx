@@ -46,7 +46,7 @@ export default function DashboardPage() {
   }
   return <div className="max-w-4xl mx-auto">
     <h1 className="font-bold text-3xl text-white mb-2">What’s the decision?</h1>
-    <p className="text-gray-400 mb-6">Draft a founder brief here, then take it to a teammate or a live call. No account needed.</p>
+    <p className="text-gray-300 mb-3">Draft a founder brief here, then take it to a teammate or a live call. No account needed.</p><Link className="inline-flex mb-6 font-semibold text-brand-200 underline underline-offset-4" href="/dashboard/rehearse">Prefer to think aloud? Rehearse with your microphone</Link>
     <div className="grid gap-5 md:grid-cols-[1.5fr_1fr] items-start">
       <section className="min-w-0 glass p-5 space-y-5 rounded-2xl">
         <div className="flex items-center justify-between gap-3">
@@ -72,7 +72,11 @@ export default function DashboardPage() {
         <p role="status" className="text-sm">{status}</p>
         <DecisionPlanner question={question} project={project?.name ?? ""} />
       </section>
-      <VoiceInterface brief={brief} />
+      {process.env.NEXT_PUBLIC_CLOUDFLARE_STATIC === "1" ? <aside className="glass rounded-2xl p-5">
+        <h2 className="font-semibold text-white">Voice rehearsal</h2>
+        <p className="my-2 text-sm text-gray-300">Speak and play back a take without sending it anywhere. This browser-only build does not include provider calls.</p>
+        <Link href="/dashboard/rehearse" className="text-brand-200 underline underline-offset-4">Open local microphone</Link>
+      </aside> : <VoiceInterface brief={brief} />}
     </div>
   </div>;
 }

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Winer · A founder hunch. One honest test.",
-  description: "A private founder decision journal. Define a test, choose a success signal, and record what actually happened. No account or key needed.",
+  title: "Winer · Voice rehearsal for founders",
+  description: "Talk through a decision, listen back, and save the smallest useful experiment. No account or key needed.",
   openGraph: {
-    title: "Winer · A founder hunch. One honest test.",
-    description: "A keyless decision journal with a 60-second fictional example.",
+    title: "Winer · Voice rehearsal for founders",
+    description: "A private microphone rehearsal and decision journal, with no account or key required.",
     type: "website",
   },
 };

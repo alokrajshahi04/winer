@@ -8,7 +8,8 @@ export default function SettingsPage() {
   return <section className="max-w-xl glass p-6 rounded-2xl space-y-5">
     <h1 className="font-bold text-2xl">Workspace settings</h1>
     <p>Projects, background and journal entries are saved locally in this browser. This is not an account. Anyone with access to this browser profile can see them.</p>
-    <p>Voice calls use the server’s ElevenLabs and model configuration. Enter only a workspace code on the call screen, never an API key. This version does not store provider keys in the browser.</p>
+    {process.env.NEXT_PUBLIC_CLOUDFLARE_STATIC === "1" ? <p>The static preview supports local recording only. It has no voice provider connection or API key field.</p>
+      : <p>Voice calls use the server’s ElevenLabs and model configuration. Enter only a workspace code on the call screen, never an API key. This version does not store provider keys in the browser.</p>}
     <Button variant="secondary" onClick={() => {
       if (!confirm("Remove old API keys saved by earlier Winer versions from this browser?")) return;
       try {

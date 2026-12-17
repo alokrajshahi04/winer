@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Beaker, ClipboardCheck, LockKeyhole } from "lucide-react";
+import { ArrowRight, Beaker, ClipboardCheck, LockKeyhole, Mic } from "lucide-react";
 
 export default function HomePage() {
   return <main className="min-h-screen overflow-hidden bg-[#120e1a] text-[#f3ecff]">
@@ -10,14 +10,14 @@ export default function HomePage() {
       </header>
       <section className="grid items-center gap-9 py-14 sm:py-20 lg:grid-cols-[1.18fr_1fr]">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[.2em] text-[#d9f387]">Decision journal / for small teams</p>
-          <h1 className="mb-5 mt-4 text-[clamp(2.7rem,7vw,5.5rem)] font-extrabold leading-[0.96] tracking-tight">A founder hunch.<br /><span className="text-[#d9f387]">One honest test.</span></h1>
-          <p className="max-w-lg text-lg leading-relaxed text-violet-100/80">Make the call after you have evidence, not after another brainstorming session. Write the test, pick a success signal, and record why you kept, revised, or stopped.</p>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[.2em] text-[#d9f387]">Voice rehearsal / for founders</p>
+          <h1 className="mb-5 mt-4 text-[clamp(2.7rem,7vw,5.5rem)] font-extrabold leading-[0.96] tracking-tight">Talk through the call.<br /><span className="text-[#d9f387]">Leave with a test.</span></h1>
+          <p className="max-w-lg text-lg leading-relaxed text-violet-100/80">Rehearse a decision aloud, listen back, and write a test worth running. Winer keeps recordings in the current tab and saves only the experiment you choose to keep.</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/try" className="inline-flex items-center gap-2 rounded-xl bg-[#d9f387] px-4 py-3 font-bold text-[#1b1821]">Try a fictional decision <ArrowRight size={17} aria-hidden /></Link>
-            <Link href="/dashboard" className="rounded-xl border border-white/20 px-4 py-3 font-semibold">Draft your own</Link>
+            <Link href="/dashboard/rehearse" className="inline-flex items-center gap-2 rounded-xl bg-[#d9f387] px-4 py-3 font-bold text-[#1b1821]"><Mic size={17} aria-hidden /> Rehearse a decision</Link>
+            <Link href="/dashboard" className="rounded-xl border border-white/20 px-4 py-3 font-semibold">Open text workspace</Link>
           </div>
-          <p className="mt-4 text-sm text-violet-200">No account, key, or AI call needed for the decision workflow.</p>
+          <p className="mt-4 text-sm text-violet-200">No account, key, or AI call needed. <Link href="/try" className="underline underline-offset-4">See a fictional example <ArrowRight size={13} className="inline" aria-hidden /></Link></p>
         </div>
         <aside className="rounded-[26px] border border-violet-300/20 bg-[#231933] p-6" aria-label="Example decision card">
           <p className="font-mono text-xs font-bold tracking-[.2em] text-violet-200">EXAMPLE · FILE 024</p>
